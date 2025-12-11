@@ -1,0 +1,400 @@
+/* -------------------- GLOBAL -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f2f2f7;
+    color: #333;
+}
+
+/* -------------------- MENU BUTTON -------------------- */
+.menu-btn {
+    font-size: 18px;
+    background: #b43a8a;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    z-index: 1100;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    background: #8a2e66;
+}
+
+/* -------------------- SIDE NAV -------------------- */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: -250px; /* hidden by default */
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #b43a8a, #8a2e66);
+    color: white;
+    padding: 1.5rem;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    transition: 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+/* When open */
+.side-nav.open {
+    left: 0;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    color: #ffd6ef;
+}
+
+/* Title */
+.side-nav h2 {
+    font-size: 1.6rem;
+    margin-top: 40px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Menu list */
+.side-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.side-nav ul li {
+    margin-bottom: 1rem;
+}
+
+.side-nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    display: block;
+    border-radius: 6px;
+    transition: 0.25s;
+}
+
+/* Hover + active link styling */
+.side-nav ul li a:hover,
+.side-nav ul li a.active {
+    background: rgba(255,255,255,0.2);
+    font-weight: bold;
+}
+
+
+/* -------------------- MAIN CONTENT -------------------- */
+.main-content {
+    margin-left: 240px;
+    padding: 2rem;
+}
+
+.add-btn {
+    font-size: 18px;
+    background: #b43a8a;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background:
+     #8a2e66;
+}
+
+
+/* ---- MAIN CONTENT ---- */
+.main-content {
+    margin-left: 0;
+    padding: 2rem;
+    transition: margin-left 0.3s ease-in-out;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* When nav is open → push content */
+.nav-open .main-content {
+    margin-left: 220px; /* same width as your nav */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-open .main-content {
+        margin-left: 180px;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .nav-open .main-content {
+        margin-left: 160px;
+    }
+
+    header.top-nav h1 {
+        font-size: 1.2rem;
+    }
+}
+
+
+
+
+/* -------------------- TOP NAV -------------------- */
+.top-nav {
+    background: white;
+    padding: 1.2rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.top-nav h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.filters select {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* -------------------- FORM CARD -------------------- */
+.calculator-container {
+    background: white;
+    padding: 1.8rem;
+    border-radius: 12px;
+    max-width: 450px;
+    margin: 0 auto 2.5rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.09);
+}
+
+.calculator-container h2 {
+    margin-bottom: 1.2rem;
+    text-align: center;
+}
+
+#timeoffForm label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+#timeoffForm input,
+#timeoffForm select {
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-top: 0.3rem;
+}
+
+button {
+    background-color: #b43a8a;
+    color: white;
+    padding: 0.8rem;
+    border-radius: 6px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+button:hover {
+    background-color: #8e2c6d;
+}
+
+/* -------------------- TABLE -------------------- */
+.table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #b43a8a;
+    color: white;
+    padding: 0.9rem;
+    text-align: left;
+}
+
+td {
+    padding: 0.9rem;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #f8f1f6;
+}
+
+/* -------------------- STATUS COLORS -------------------- */
+.leave-approved { color: green; font-weight: bold; }
+.leave-pending { color: rgb(255,140,0); font-weight: bold; }
+.leave-denied { color: red; font-weight: bold; }
+
+/* -------------------- PAYROLL SLIP -------------------- */
+.payroll-slip-container {
+    width: 400px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.slip-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #faf2ff;
+    border-radius: 8px;
+    border: 1px solid #d7b6ef;
+    text-align: left;
+}
+
+/* -------------------- LOGIN PAGE -------------------- */
+
+.login-body {
+    background: linear-gradient(180deg, #b43a8a 0%, #8a2e66 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-container {
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-title {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 100%;
+}
+
+.login-card h2 {
+    margin-bottom: 1.2rem;
+    color: #333;
+}
+
+.login-card label {
+    display: block;
+    text-align: left;
+    margin: 1rem 0 0.4rem;
+    font-weight: 500;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.login-btn {
+    background-color: #b43a8a;
+    color: white;
+    padding: 0.9rem;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+    margin-top: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.login-btn:hover {
+    background-color: #8e2c6d;
+}
+
+
+.page-container {
+display: flex;
+min-height: 100vh;
+background: #f8f9fc;
+font-family: Arial, sans-serif;
+}
+
+
+.sidebar {
+width: 240px;
+background: #fff;
+border-right: 1px solid #ddd;
+padding: 20px;
+position: fixed;
+top: 0;
+left: 0;
+height: 100%;
+transform: translateX(0);
+transition: 0.3s ease;
+z-index: 10;
+}
+
+
+.sidebar.hidden {
+transform: translateX(-260px);
+}
+
+
+.sidebar h2 {
+margin-bottom: 20px;
+font-size: 18px;
+}
+
+

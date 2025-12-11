@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Review</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Side Navigation -->
+    <nav id="side-nav" class="side-nav">
+        <span class="menu-btn" onclick="toggleNav()">☰ Menu</span>
+        <h2>ModernTech</h2>
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleNav()">×</a>
+
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="attendance.html">🗓 Attendance</a></li>
+            <li><a href="payroll.html">💰 Payroll</a></li>
+            <li><a href="time-off.html">🎯 Time-Off</a></li>
+            <li><a href="performance.html" class="active">📝 Performance Review</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <span class="logo">💼</span>
+            <h1>Performance Review</h1>
+
+            <div class="filters">
+                <label for="departmentFilter">Filter by Department:</label>
+                <select id="departmentFilter">
+                    <option value="All">All</option>
+                </select>
+
+                <label for="ratingFilter">Filter by Rating:</label>
+                <select id="ratingFilter">
+                    <option value="All">All</option>
+                    <option value="1">1 - Poor</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="3">3 - Good</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Performance Review Table -->
+        <section class="table-container">
+            <table id="performanceTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                        <th>Review Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <!-- EVERYTHING BELOW IS JS + DATA -->
+    <script>
+        // Performance Review Data
+        const performanceData = [
+            {"employeeId": 1,"name": "Sibongile Nkosi","department": "HR","rating": 4,"comments": "Excellent teamwork and communication","reviewDate": "2025-11-01"},
+            {"employeeId": 2,"name": "Lungile Moyo","department": "Finance","rating": 3,"comments": "Meets expectations but needs improvement on deadlines","reviewDate": "2025-11-03"},
+            {"employeeId": 3,"name": "Thabo Molefe","department": "IT","rating": 5,"comments": "Outstanding technical skills","reviewDate": "2025-10-25"},
+            {"employeeId": 4,"name": "Keshav Naidoo","department": "Sales","rating": 2,"comments": "Needs improvement on customer interaction","reviewDate": "2025-09-20"},
+            {"employeeId": 5,"name": "Zanele Khumalo","department": "Marketing","rating": 4,"comments": "Creative and proactive in campaigns","reviewDate": "2025-11-02"},
+            {"employeeId": 6,"name": "Sipho Zulu","department": "IT","rating": 3,"comments": "Reliable but requires guidance on complex tasks","reviewDate": "2025-10-28"},
+            {"employeeId": 7,"name": "Naledi Moeketsi","department": "Finance","rating": 5,"comments": "Excellent accuracy and reporting","reviewDate": "2025-11-04"},
+            {"employeeId": 8,"name": "Farai Gumbo","department": "HR","rating": 3,"comments": "Good with employee relations but needs confidence in meetings","reviewDate": "2025-10-30"},
+            {"employeeId": 9,"name": "Karabo Dlamini","department": "Marketing","rating": 4,"comments": "Strong social media management skills","reviewDate": "2025-10-22"},
+            {"employeeId": 10,"name": "Fatima Patel","department": "Sales","rating": 5,"comments": "Top performer in client acquisition","reviewDate": "2025-11-05"}
+        ];
+
+        const departmentFilter = document.getElementById('departmentFilter');
+        const ratingFilter = document.getElementById('ratingFilter');
+
+        // Populate Department Dropdown
+        const departments = [...new Set(performanceData.map(item => item.department))];
+        departments.forEach(dept => {
+            let option = document.createElement("option");
+            option.value = dept;
+            option.textContent = dept;
+            departmentFilter.appendChild(option);
+        });
+
+        // Populate Table
+        function loadTable(data) {
+            const tbody = document.querySelector("#performanceTable tbody");
+            tbody.innerHTML = "";
+
+            data.forEach(emp => {
+                const row = `
+                    <tr>
+                        <td>${emp.employeeId}</td>
+                        <td>${emp.name}</td>
+                        <td>${emp.department}</td>
+                        <td>${emp.rating}</td>
+                        <td>${emp.comments}</td>
+                        <td>${emp.reviewDate}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        loadTable(performanceData);
+
+        // Filter Function
+        function applyFilters() {
+            const selectedDept = departmentFilter.value;
+            const selectedRating = ratingFilter.value;
+
+            const filtered = performanceData.filter(emp => {
+                const deptMatch = selectedDept === "All" || emp.department === selectedDept;
+                const ratingMatch = selectedRating === "All" || emp.rating == selectedRating;
+                return deptMatch && ratingMatch;
+            });
+
+            loadTable(filtered);
+        }
+
+        departmentFilter.addEventListener("change", applyFilters);
+        ratingFilter.addEventListener("change", applyFilters);
+
+        // Sidebar Toggle
+        function toggleNav() {
+            const nav = document.getElementById("side-nav");
+            nav.classList.toggle("open");
+        }
+    </script>
+
+
+</body>
+</html>

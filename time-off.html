@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Time Off Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Side Navigation -->
+    <nav id="side-nav" class="side-nav">
+        <span class="menu-btn" onclick="toggleNav()">☰ Menu</span>
+        <h2>ModernTech</h2>
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleNav()">×</a>
+
+        <ul>
+            <li><a href="index.html">📊 Dashboard</a></li>
+            <li><a href="attendance.html">🗓 Attendance</a></li>
+            <li><a href="payroll.html">💰 Payroll</a></li>
+            <li><a href="time-off.html" class="active">🎯 Time-Off</a></li>
+            <li><a href="performance.html">📝 Performance Review</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Page Title -->
+        <header class="top-nav">
+            <span class="logo">📝</span>
+            <h1>Time-Off Management</h1>
+
+            <div class="filters">
+                <label for="departmentFilter">Department:</label>
+                <select id="departmentFilter">
+                    <option value="All">All</option>
+                    <option value="Development">Development</option>
+                    <option value="HR">HR</option>
+                    <option value="QA">QA</option>
+                </select>
+
+                <label for="statusFilter">Status:</label>
+                <select id="statusFilter">
+                    <option value="All">All</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Declined">Declined</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Table -->
+        <section class="table-container">
+            <table id="timeOffTable">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Leave Type</th>
+                        <th>Dates</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Sibongile Nkosi</td>
+                        <td>Development</td>
+                        <td>Annual Leave</td>
+                        <td>2025-02-10 → 2025-02-15</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="approve">Approve</button>
+                            <button class="decline">Decline</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Lungile Moyo</td>
+                        <td>HR</td>
+                        <td>Sick Leave</td>
+                        <td>2025-02-03 → 2025-02-04</td>
+                        <td><span class="status approved">Approved</span></td>
+                        <td>
+                            <button class="approve">Approve</button>
+                            <button class="decline">Decline</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Thabo Molefe</td>
+                        <td>QA</td>
+                        <td>Family Leave</td>
+                        <td>2025-03-01 → 2025-03-05</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="approve">Approve</button>
+                            <button class="decline">Decline</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html> 
+
+<html lang="en"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>Employee Dashboard</title> 
+
+    <link rel="stylesheet" href="style.css"> 
+
+     
+
+</head> 
+
+<body> 
+
+    <!-- Side Navigation --> 
+
+    <nav id="side-nav" class="side-nav"> 
+
+        <span class="menu-btn" onclick="toggleNav()">☰ Menu</span> 
+
+        <h2>ModernTechSolutions</h2> 
+
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleNav()">×</a> 
+
+ 
+
+        <ul> 
+
+            <li><a href="index.html" class="active">📊 Dashboard</a></li> 
+
+            <li><a href="attendance.html">🗓 Attendance</a></li> 
+
+            <li><a href="payroll.html">💰 Payroll</a></li> 
+
+            <li><a href="time-off.html">🎯 Time-Off</a></li> 
+            <li><a href="perfomance.html">Perfomance Review</a></li> 
+
+        </ul> 
+
+    </nav> 
+
+ 
+
+     
+
+ 
+
+ 
+
+    <!-- Main Content --> 
+
+    <div class="main-content"> 
+
+        <!-- Top Navigation --> 
+
+        <header class="top-nav"> 
+
+            <span class="logo">💼</span> 
+
+            <h1>Employee Dashboard</h1> 
+
+            <div class="filters"> 
+
+                <label for="departmentFilter">Filter by Department:</label> 
+
+                <select id="departmentFilter"> 
+
+                    <option value="All">All</option> 
+
+                </select> 
+
+            </div> 
+
+        </header> 
+
+ 
+
+        <!-- Employee Table --> 
+
+        <section class="table-container"> 
+
+            <table id="employeeTable"> 
+
+                <thead> 
+
+                    <tr> 
+
+                        <th>ID</th> 
+
+                        <th>Name</th> 
+
+                        <th>Position</th> 
+
+                        <th>Department</th> 
+
+                        <th>Salary</th> 
+
+                        <th>Employment History</th> 
+
+                        <th>Contact</th> 
+
+                    </tr> 
+
+                </thead> 
+
+                <tbody> 
+
+                    <!-- Employee rows dynamically added --> 
+
+                </tbody> 
+
+            </table> 
+
+        </section> 
+
+    </div> 
+
+ 
+
+    <script src="dashboard.js"></script> 
+
+ 
+
+</body> 
+
+</html> 

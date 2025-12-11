@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Ultra&display=swap');
+body, button {
+    font-family: "Fredoka", Arial, Helvetica, sans-serif;
+}
+</style>
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+    <h1 class="login-title">Welcome Back</h1>
+
+    <div class="login-card">
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+    </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

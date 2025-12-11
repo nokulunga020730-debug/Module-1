@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Side Navigation -->
+    <!-- Side Navigation -->
+    <nav id="side-nav" class="side-nav">
+        <span class="menu-btn" onclick="toggleNav()">☰ Menu</span>
+        <h2>ModernTech</h2>
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleNav()">×</a>
+
+        <ul>
+            <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+            <li><a href="attendance.html">🗓 Attendance</a></li>
+            <li><a href="payroll.html">💰 Payroll</a></li>
+            <li><a href="time-off.html">🎯 Time-Off</a></li>
+            <li><a href="perfomance.html"> Perfomance Review</a></li>
+
+        </ul>
+    </nav>
+
+pe
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <span class="logo">💼</span>
+            <h1>Employee Attendance</h1>
+            <div class="filters">
+                <label for="employeeFilter">Filter by Employee:</label>
+                <select id="employeeFilter">
+                    <option value="All">All</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Attendance Table -->
+        <section class="table-container">
+            <table id="attendanceTable">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Leave Requests</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows dynamically added -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="attendance.js"></script>
+</body>
+</html>

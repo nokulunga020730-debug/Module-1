@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Side Navigation -->
+    <!-- Side Navigation -->
+    <nav id="side-nav" class="side-nav">
+        <span class="menu-btn" onclick="toggleNav()">☰ Menu</span>
+        <h2>ModernTech</h2>
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleNav()">×</a>
+
+        <ul>
+            <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+            <li><a href="attendance.html">🗓 Attendance</a></li>
+            <li><a href="payroll.html">💰 Payroll</a></li>
+            <li><a href="time-off.html">🎯 Time-Off</a></li>
+            <li><a href="perfomance.html">Perfomance Review</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <span class="logo">💰</span>
+            <h1>Payroll Overview</h1>
+
+            <div class="filters">
+                <label for="payrollFilter">Filter by Employee ID:</label>
+                <select id="payrollFilter">
+                    <option value="All">All</option>
+                </select>
+            </div>
+        </header>
+
+        
+
+        <!-- Payroll Table -->
+        <section class="table-container">
+            <table id="payrollTable">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Hours Worked</th>
+                        <th>Leave Deductions</th>
+                        <th>Final Salary (R)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled dynamically -->
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <div class="payroll-slip-container">
+
+    <h2>Payroll Slip Generator</h2>
+
+    <label for="selectEmployee">Select Employee ID:</label>
+    <select id="selectEmployee">
+        <option value="">-- Select Employee --</option>
+    </select>
+
+    <div id="slipOutput" class="slip-box">
+        <!-- Slip updates here -->
+    </div>
+
+    <button onclick="printSlip()">Print Slip</button>
+
+</div>
+
+
+    <!-- Link the external JS -->
+    <script src="payroll.js"></script>
+</body>
+</html>
+Shared in
